@@ -1,64 +1,24 @@
-📖 Guía de Uso: Discord Misiones V3
+# Discord Misiones V4
 
-Esta aplicación te permite automatizar la ejecución de múltiples juegos en secuencia durante un tiempo determinado para facilitar la realización de misiones y el reclamo de recompensas de Discord.
+Automatización semiautomática con interfaz retro para gestionar colas de misiones y recompensas de Discord en Windows, sincronizada con catálogo remoto y respaldo local.
 
-🚀 1. Interfaz Principal
-La ventana principal está organizada en 5 secciones principales:
+## Novedades de la v4.0.0
+- **Catálogo GitHub Wiki en vivo:** sincronización desde `BMVanguard/discord-misiones-wiki/games-wiki.json` con anti-caché (`_ts`) y **15 juegos** catalogados, incluyendo **REPO**, **VALORANT** y **Delta Force**.
+- **Ventanas separadas:** visor remoto **Wiki GitHub** (`🌐`) y gestor de **Caché local** (`📂`) desacoplados, más solicitud rápida de juegos por Issue.
+- **Reglas de catálogo reforzadas:** prioridad a `exe`, `folder` secundaria y ventana de **16–30 minutos** sobre la base con fuente retro integrada, icono embebido, bandeja del sistema (`pystray`) y control de instancia única (`SingleInstanceMutex`).
+- **Compilación más liviana:** build limpio con `PyInstaller` sin arrastrar dependencias sobrantes.
 
-➕ Agregar juego a la cola: Configuración rápida de ejecutable, duración y carpeta de destino.
+## Descarga rápida (recomendado)
+1. Ve a **Releases** y descarga `Discord_Misiones_V4.exe` de la `v4.0.0`.
+2. Ejecútalo directamente (no requiere instalar Python ni librerías).
 
-⭐ Mis atajos: Tus juegos frecuentes guardados para agregarlos con un solo clic.
+## Uso básico
+- **Catálogo y cola:** abre `🌐` para refrescar el catálogo en vivo, manda el juego a la cola y revisa que cree el `.exe` en `Desktop/<folder>` (por ejemplo, `Desktop/Win64`).
+- **Caché y diagnóstico:** abre `📂` para inspeccionar `discord_misiones_wiki_cache.json`, forzar sincronización o limpiar caché.
+- **Bandeja del sistema:** minimiza al tray sin cortar la cola activa.
 
-📋 Cola de juegos: Lista de tareas pendientes, en ejecución y completadas.
+## Compilar desde el código fuente
+Requisitos: Python en Windows con `customtkinter`, `pystray`, `Pillow`, `psutil` y `pyinstaller`.
 
-▶️ Control de ejecución: Visualización del juego actual, carpeta activa, siguiente en lista, temporizador en vivo y barra de progreso.
-
-📝 Log de eventos: Registro detallado en tiempo real de todas las acciones del sistema.
-
-⚙️ 2. Dashboard de Configuración (⚙️ Engranaje)
-Al presionar el ícono de engranaje (⚙️) en la esquina superior derecha del encabezado, se desplegará una ventana modal independiente donde puedes ajustar:
-
-Tema visual: Alterna entre Dark (oscuro), Light (claro) o System (sistema). El color del texto se ajusta automáticamente para garantizar la mejor legibilidad.
-
-Tamaño de fuente: Ajusta la escala del texto del programa (de 7pt a 12pt).
-
-Carpeta default: Configura la carpeta predeterminada (por defecto Win64) para no tener que escribirla en cada juego.
-
-Alertas sonoras: Activa o desactiva la notificación con sonido al completar toda la cola.
-
-💾 Guardar y Reiniciar App: Aplica los cambios guardados y reinicia la aplicación automáticamente para cargar la nueva configuración visual.
-
-➕ 3. Cómo Agregar Juegos a la Cola
-Escribir el nombre del ejecutable:
-
-En el campo "Nombre .exe", ingresa el archivo del juego (ejemplo: Endfield.exe o simplemente Endfield). La extensión .exe se añade automáticamente si la omites.
-
-Establecer la duración:
-
-Escribe los minutos manualmente o presiona los botones de tiempo rápido (5m, 10m, 15m, 30m, 60m).
-
-Nota: Todos los botones de tiempo rápido añaden automáticamente 1 minuto extra de margen internamente (por ejemplo, al pulsar 15m se programarán 16 minutos) para garantizar que cumplas la duración requerida por Discord sin margen de error.
-
-Carpeta de destino:
-
-Por defecto tomará la carpeta configurada (ejemplo: Win64). Si el juego requiere estar en otra carpeta del Escritorio (ej: Win32), escribe su nombre en este campo.
-
-Agregar a la cola o guardar como atajo:
-
-Haz clic en ➕ Agregar a la cola para incluirlo en la lista actual.
-
-Haz clic en ⭐ Guardar atajo para memorizar esta configuración (se asignará un botón persistente en la sección Mis atajos).
-
-🕹️ 4. Ejecución y Control
-▶️ Iniciar cola: Comienza la ejecución en cadena de toda la lista. Cada juego se creará en su carpeta del Escritorio, se ejecutará durante el tiempo programado y, al finalizar, se cerrará limpiamente antes de pasar al siguiente.
-
-⏹️ Detener todo: Cancela inmediatamente el temporizador, cierra el ejecutable activo y detiene la secuencia.
-
-🛠️ 5. Gestión de la Cola y Atajos
-⭐ Mis atajos: Haz clic sobre cualquier atajo creado para cargar instantáneamente el juego a la cola. Presiona el botón ✕ junto al atajo para eliminarlo.
-
-🗑️ Eliminar: Quita el último juego agregado a la cola de espera.
-
-🧹 Limpiar: Vacía toda la cola de juegos pendiente.
-
-(Los nombres de los ejecutables y carpetas requeridos los puedes consultar en la comunidad de Discord https://discord.gg/dotcord en #Contenidos)
+```cmd
+python -m PyInstaller --noconfirm --onefile --windowed --clean --name "Discord_Misiones_V4" --icon "icono.ico" --add-data "icono.ico;." --add-data "PressStart2P-Regular.ttf;." --collect-all customtkinter --hidden-import pystray._win32 --hidden-import PIL._tkinter_finder --hidden-import psutil Discord_Misiones_V4.py
